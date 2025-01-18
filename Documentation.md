@@ -234,8 +234,18 @@ popping any values. This command is invalid outside of a loop.
 
 Start an "if" block, which should end in a `73` (`CONTROL END`) command.
 
-_n_ is popped from the stack, and if _n_ is nonzero, the body of the block is
-run; otherwise, the block is skipped entirely.
+An "if" block has two forms: "**if-end**" and "**if-otherwise-end**". The
+"**if-end**" form has the general pattern `CONTROL IF ... CONTROL END`, and the
+"**if-otherwise-end**" for has the general pattern
+`CONTROL IF ... CONTROL OTHERWISE ... CONTROL END`.
+
+"**if-end**": _n_ is popped from the stack, and if _n_ is nonzero, the body of
+the block is run; otherwise, the block is skipped entirely.
+
+"**if-otherwise-end**": _n_ is popped from the stack, and if _n_ is nonzero, the
+body of the block is run from the start to just before the matching
+`CONTROL OTHERWISE`; otherwise, the block is run from just after the matching
+`CONTROL OTHERWISE` to the end.
 
 #### `73` (`CONTROL END`)
 
@@ -304,12 +314,10 @@ Here are some examples of valid `CONTROL FUNCTION` commands:
 If you want to define functions with names longer than 10 digits, you must use
 the `9` (`CONTINUED`) command immediately after this instruction.
 
-#### `79` (`CONTROL RESETLOOP`)
+#### `79` (`CONTROL OTHERWISE`)
 
-"Reset" the current `CONTROL WHILE` or `CONTROL DOWHILE` loop.
-
-This immediately jumps to the end of the loop, effectively skipping the rest of
-the current iteration. This command is invalid outside of a loop.
+This instruction will extend an "if-end" block into an "if-otherwise-end" block,
+and is invalid anywhere else. See docs for `72` (`CONTROL IF`).
 
 #### `70` (`CONTROL ENDPROGRAM`)
 
