@@ -445,6 +445,42 @@ if _cond_ is nonzero; otherwise, it's skipped.
         OUTPUT CH
     CONTROL END
 
+To execute different code if the condition is true or false, use
+`CONTROL OTHERWISE` at the same level as the corresponding `CONTROL IF` and
+`CONTROL END`. This time, if _cond_ is nonzero, the first part of the block
+runs; otherwise, the second part of the block runs.
+
+    INPUT N
+
+    COMMENTARY INITIALIZE
+        If N % 2 is nonzero...
+    COMMENTARY TERMINATED
+    PUSH BI
+    STACKTOP MODULO
+    CONTROL IF
+        COMMENTARY INITIALIZE
+            ...output "odd".
+        COMMENTARY TERMINATED
+        PUT XXX:I I I
+        OUTPUT CH
+        PUT XXX:I NUMBERZERO NUMBERZERO
+        DO COPY
+        OUTPUT CH
+        OUTPUT CH
+    CONTROL OTHERWISE
+        COMMENTARY INITIALIZE
+            Otherwise, output "even".
+        COMMENTARY TERMINATED
+        PUT XXX:I NUMBERZERO I
+        OUTPUT CH
+        PUT XXX:I I INTEIGHT
+        OUTPUT CH
+        PUT XXX:I NUMBERZERO I
+        OUTPUT CH
+        PUT XXX:I I NUMBERZERO
+        OUTPUT CH
+    CONTROL END
+
 Bespoke also has two different kinds of loops: `CONTROL WHILE` and
 `CONTROL DOWHILE`; these loops also start a block that ends with `CONTROL END`.
 Both loops pop off a value _cond_, and the loop only continues if _cond_ is
@@ -512,40 +548,8 @@ the beginning...
         Output: "0 1 2 3 4 5 6 7 8 9".
     COMMENTARY TERMINATED
 
-If an iteration of the loop needs to be skipped, `CONTROL RESETLOOP` can be used
-during the loop to "reset" it.
-
-    PUSH NUMBERZERO
-    PUSH I
-    PUSH BI
-    PUSH TRI
-    PUSH FOUR
-    PUSH FIFTH
-
-    DO COPY
-    CONTROL WHILE
-        COMMENTARY INITIALIZE
-            If the top value is 3 (i.e. if the top value minus 3 is zero),
-            skip this iteration of the loop.
-        COMMENTARY TERMINATED
-        DO COPY
-        PUSH TRI
-        STACKTOP MINUS
-        STACKTOP F
-        CONTROL IF
-            CONTROL RESETLOOP
-        CONTROL END
-
-        OUTPUT N
-        DO COPY
-    CONTROL END
-
-    COMMENTARY INITIALIZE
-        Output: "5 4 2 1".
-    COMMENTARY TERMINATED
-
-And if the loop needs to be skipped prematurely, `CONTROL B` can be used during
-the loop to "break" it.
+If the loop needs to be skipped prematurely, `CONTROL B` can be used during the
+loop to "break" it.
 
     PUSH NUMBERZERO
     PUSH I
