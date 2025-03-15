@@ -198,7 +198,8 @@ which one to use is just a matter of taste.
 
 #### `52` (`INPUT CH`); `54` (`INPUT CHAR`); `56` (`INPUT STRING`); `58` (`INPUT STRINGCH`); `50` (`INPUT STRINGCHAR`)
 
-Take a character as input, and push its Unicode codepoint onto the stack.
+Take a character as input, and push its Unicode codepoint onto the stack. If no
+more characters are available from the input stream (e.g. end-of-file), push -1.
 
 `52`, `54`, `56`, `58`, and `50` all represent this instruction; the choice of
 which one to use is just a matter of taste.
